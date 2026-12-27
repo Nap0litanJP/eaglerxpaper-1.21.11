@@ -1,4 +1,3 @@
-
 FROM eclipse-temurin:25-jre
 
 RUN apt-get update \
@@ -17,6 +16,8 @@ RUN BUILD=$(curl -fsSL \
     -o /server/paper.jar
 
 COPY start.sh /start.sh
+COPY server.properties /server/server.properties
+
 RUN chmod +x /start.sh
 
 EXPOSE 25565
